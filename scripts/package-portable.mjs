@@ -19,7 +19,7 @@ await mkdir(output, { recursive: true });
 
 const sourceFiles = [
   'app.js', 'index.html', 'manifest.webmanifest', 'pdf-viewer.js', 'server.js',
-  'styles.css', 'sw.js', 'package.json', 'README.md', 'SECURITY.md',
+  'styles.css', 'sw.js', 'package.json', 'README.md', 'CHANGELOG.md', 'SECURITY.md',
   'THIRD_PARTY_NOTICES.md', 'launch.mjs', 'launch-windows.cmd', 'launch-unix.sh',
 ];
 for (const file of sourceFiles) await copyFile(path.join(ROOT, file), path.join(output, file));

@@ -12,6 +12,7 @@
     <img src="https://img.shields.io/badge/Node.js-22%2B-43853D?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 22 or newer">
     <img src="https://img.shields.io/badge/TeX-Tectonic-326C59?style=flat-square" alt="Tectonic PDF compilation">
     <img src="https://img.shields.io/badge/Storage-local--first-397C60?style=flat-square" alt="Local-first storage">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7B61FF?style=flat-square" alt="MIT License"></a>
   </p>
 </div>
 
@@ -126,4 +127,4 @@ The `.leaf-data/` directory, local compiler cache, and imported personal project
 
 ## License
 
-No license has been selected for Leaf’s own source yet. The bundled PDF.js distribution and component notices have their own terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Choose a license for Leaf before inviting reuse or redistribution.
+Leaf’s original source code is licensed under the [MIT License](LICENSE). Bundled third-party components have their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
