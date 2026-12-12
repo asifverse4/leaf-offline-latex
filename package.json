@@ -1,0 +1,14 @@
+{
+  "name": "leaf-offline-latex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first LaTeX editor with offline project storage and Tectonic compilation.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js && node --check pdf-viewer.js && node --check sw.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

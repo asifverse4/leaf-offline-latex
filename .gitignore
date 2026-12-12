@@ -1,0 +1,35 @@
+# Leaf runtime data: collaboration rooms, compiler cache, and temporary state
+.leaf-data/
+*.leaf.json
+*.zip
+
+# Local Node configuration and logs
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+
+# Generated TeX output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.pdf
+
+# Local build and coverage output
+coverage/
+dist/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
