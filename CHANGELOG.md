@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — Preview security fix
+
+- Treat literal angle brackets in source as text in the instant preview, so imported LaTeX cannot introduce active HTML into the Leaf page.
+
 ## 0.1.0 — First public release
 
 - Local-first LaTeX editor with source, split, and PDF preview modes.
