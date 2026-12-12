@@ -1,75 +1,117 @@
-# Leaf — local LaTeX workspace
+<div align="center">
+  <img src="assets/leaf-hero.svg" alt="Leaf: a local-first LaTeX workspace with source, PDF, and live collaboration" width="100%">
+  <br>
+  <p><strong>Write in flow. Compile on your machine. Bring your collaborators along.</strong></p>
+  <p>
+    <a href="#get-started">Get started</a> ·
+    <a href="#what-you-can-do">Features</a> ·
+    <a href="#live-collaboration">Live collaboration</a> ·
+    <a href="#known-limits">Known limits</a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-22%2B-43853D?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 22 or newer">
+    <img src="https://img.shields.io/badge/TeX-Tectonic-326C59?style=flat-square" alt="Tectonic PDF compilation">
+    <img src="https://img.shields.io/badge/Storage-local--first-397C60?style=flat-square" alt="Local-first storage">
+  </p>
+</div>
 
-Leaf is a local-first LaTeX writing workspace with real PDF compilation and live project rooms. It has no subscription tiers or feature gates. Your projects are stored in this browser; shared rooms are stored on the machine running the Leaf server.
+Leaf is a local-first LaTeX writing workspace. Edit source beside a real compiled PDF, jump between PDF pages and source locations, and work together in shared project rooms. There are no subscription tiers or feature gates; the compiler and collaboration server run on your machine.
 
-## Start Leaf
+> **Privacy by default:** projects stay in your browser. Collaborative room data stays on the machine running Leaf.
 
-Install a supported [Node.js LTS release (22 or newer)](https://nodejs.org/en/about/previous-releases) and [Tectonic](https://tectonic-typesetting.github.io/). Leaf has no npm dependencies. From this directory, run:
+## Inside Leaf
+
+The vector previews below show the split editor and shared-room workflow. They’re designed to stay crisp in the README at desktop and mobile widths.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/leaf-workspace.svg" alt="Leaf split workspace with LaTeX source and document preview" width="100%"></td>
+    <td width="50%"><img src="assets/leaf-collaboration.svg" alt="Leaf shared project room with collaborators, source comments, chat, and PDF preview" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Write and preview</strong><br>Source and document draft side by side, with a real PDF compile action one click away.</td>
+    <td align="center"><strong>Review together</strong><br>See who’s in the room, discuss the work, and leave comments anchored to source lines.</td>
+  </tr>
+</table>
+
+## Get started
+
+You’ll need [Node.js 22 or newer](https://nodejs.org/en/about/previous-releases) and [Tectonic](https://tectonic-typesetting.github.io/) for PDF compilation. Leaf has no npm package dependencies.
 
 ```sh
 npm start
 ```
 
-Open <http://localhost:4173>. Set `TECTONIC_BIN` if the `tectonic` command is not on `PATH`.
+Open <http://localhost:4173>. If Tectonic isn’t on `PATH`, set `TECTONIC_BIN` to its executable before starting the server.
 
-Run the repository's syntax checks with:
+Check the source syntax with:
 
 ```sh
 npm run check
 ```
 
-GitHub Actions runs the same checks on pushes and pull requests. The repository intentionally does not include your `.leaf-data/` directory, local compiler cache, or imported project files.
-
-## Compile PDFs
-
-Leaf opens in **Split** mode with the source and compiled PDF side by side. **Auto compile** is on by default: after you pause typing for about one second, Leaf builds the selected main `.tex` file with Tectonic and refreshes the PDF. Choose the main document beside the editor title. Turn auto compile off to compile manually with **Compile PDF** or `Ctrl+Enter` / `⌘+Enter`. Double-click or double-tap a PDF page to jump to its matching source file and line; SyncTeX data is generated with Tectonic and interpreted by the local PDF.js viewer. Compilation logs are available from the PDF pane, and recognized source locations open at the relevant line. Newer edits replace stale build results, and collaborator edits follow the same compile flow. Tectonic runs locally in an isolated temporary directory, disables known insecure TeX features, and stops a compile after 180 seconds. Tectonic can download missing TeX packages on the first compile; after they are cached, offline compilation works. To require cached packages only, start with `TECTONIC_OFFLINE=1`.
-
-On PowerShell:
+The first PDF build may download Tectonic’s TeX bundle and required packages. After they’re cached, PDF compilation can run offline. To require cached files only, start Leaf with `TECTONIC_OFFLINE=1`.
 
 ```powershell
 $env:TECTONIC_OFFLINE = '1'
-node server.js
+npm start
 ```
 
-Compile output is a real PDF shown beside the editor in Split mode. Source and Preview modes are available from the toolbar; the HTML draft preview updates instantly while the PDF recompiles. PDF.js, its worker, CMaps, fonts, and image decoders are bundled locally for offline use. The Metropolis starter uses `\usetheme{metropolis}` from the [matze/mtheme](https://github.com/matze/mtheme) Beamer theme; compile requires the `beamer` and `metropolis` packages in Tectonic's package cache or access to the package bundle.
+## What you can do
 
-## Collaborate live
+### Edit and compile
 
-Select **Collaborate** to create a room and copy its invite link. Anyone with that link can join and edit. Connected browsers synchronize source changes, comments anchored to source lines, room chat, and presence. Room state is persisted in `.leaf-data/rooms/` on the server machine.
+- Work in **Source**, **Split**, or **Preview** mode; Split opens by default.
+- Auto compile after a short pause, or use **Compile PDF** / `Ctrl+Enter` (`⌘+Enter` on Mac).
+- Double-click or double-tap the compiled PDF to jump to its source location with SyncTeX.
+- Click recognized source locations in compiler output to open the corresponding file and line.
+- Choose the main `.tex` file for multi-file projects and use compilation logs to diagnose errors.
+- Use command completion, paired delimiters, auto indentation, and insert helpers for common LaTeX structures.
 
-To let another device on the same trusted network connect, start Leaf bound to the LAN interface:
+### Keep projects portable
+
+- Create projects with multiple source files and assets; Leaf autosaves in the current browser.
+- Import an Overleaf project ZIP or a Leaf JSON backup. ZIP files up to 100 MB are accepted, with expanded contents limited to 90 MB.
+- Preserve nested paths, bibliography and style files, images, PDFs, and other binary assets during ZIP import and export.
+- Export a project ZIP, JSON backup, or `.tex` file. Compare labeled revisions and restore a saved revision.
+- Navigate larger documents with the section outline, project-wide find and replace, and word count.
+
+### Collaborate on your network
+
+Select **Collaborate** to create a room and copy its invite link. Connected browsers share source updates, line comments, chat, and presence. Room state persists in `.leaf-data/rooms/` on the host.
+
+For another device on the same trusted network, bind Leaf to the LAN interface:
 
 ```powershell
 $env:HOST = '0.0.0.0'
-node server.js
+npm start
 ```
 
-Open Leaf on the host using its LAN IP and share the generated link. Allow the chosen port through the host firewall if needed. This is a local collaboration server, not an Internet-hosted service. The invite URL is a bearer link: anyone who has it can edit the room. Whole-file updates are synchronized live; simultaneous edits to the same text can conflict because Leaf does not yet have Overleaf's operational-transform conflict handling. Save a revision before large collaborative changes.
+Open Leaf on the host using its LAN IP and share the room link. Allow the chosen port through the host firewall if needed. Read [SECURITY.md](SECURITY.md) before enabling network access.
 
-## Other features
+**Room links grant edit access.** Anyone who has the invite link can edit that room. Leaf currently syncs whole-file updates; simultaneous edits to the same text can conflict because operational-transform conflict resolution is not implemented yet. Save a revision before larger collaborative changes. This is a self-hosted network collaboration server, not an Internet-hosted service.
 
-- Multiple local projects, files, autosave, JSON backup import/export, full project ZIP export, and `.tex` download
-- Upload individual files or folders, and import an Overleaf project `.zip` with paths, `.tex`/`.bib` files, custom style files, and binary graphics preserved
-- Labeled project revisions, comparison, and full-project restore
-- Project-wide find/replace with jump-to-source results, a LaTeX section outline, word count, browser spellcheck toggle, command completion, and paired delimiters
-- Insert helpers for common section, equation, figure, table, citation, reference, formatting, and symbol snippets
-- Resizable source/PDF split pane, source-line comments, selected-text edit suggestions with accept/reject, and room chat
-- Main document selection for multi-file projects, clickable compiler source locations, file rename, and automatic indentation for LaTeX environments
-- Article and Metropolis Beamer starter projects
-- Installable app shell and offline editing after loading the app; PDF compilation requires the local server to be running, and collaboration requires connected clients to reach that server
+## What’s included
 
-Use **Import project** in the sidebar to open an Overleaf `.zip` or a Leaf `.leaf.json` backup. **Download ZIP** exports the source files and assets as a standard ZIP. ZIP files up to 100 MB are accepted; expanded contents are limited to 90 MB. ZIP images, PDFs, and other binary assets are retained and included during compilation. The file list can open text files in the editor; binary assets are preserved as read-only items. Project and revision storage uses IndexedDB and is subject to the browser's available storage.
+- Offline-ready installable app shell; source editing continues locally after the app is loaded.
+- Local PDF viewer with bundled PDF.js, worker, character maps, fonts, and image decoders.
+- Article and Metropolis Beamer starters, project history, file rename, spellcheck toggle, and edit suggestions.
+- GitHub Actions syntax checks on pushes and pull requests.
 
-## Current feature gaps
+The Metropolis starter uses `\usetheme{metropolis}` from [matze/mtheme](https://github.com/matze/mtheme). Its first build needs the `beamer` and `metropolis` packages in Tectonic’s cache or access to the TeX bundle.
 
-Leaf is not yet a full Overleaf replacement. It does not include a WYSIWYG visual editor, inline automatic Track Changes mode (Leaf has manually selected source edit proposals), Git/GitHub or cloud-storage integrations, a template marketplace, multiple TeX engines, or operational-transform conflict resolution. The HTML draft preview is a lightweight fallback; full document fidelity comes from compiling and viewing the PDF. These features need substantial editor, integration, or compiler work beyond adding controls.
+## Known limits
 
-`morluto/rea` is a reverse engineering toolkit, not an Overleaf implementation. `matze/mtheme` is a LaTeX Beamer presentation theme and informs the optional presentation starter.
+Leaf is still under development. It does not yet include a WYSIWYG visual editor, multiple TeX engines, automatic Track Changes, a template marketplace, cloud storage integrations, or operational-transform conflict resolution. Edit suggestions are reviewed and accepted manually. The instant HTML draft is a lightweight aid; compiled PDF is the document-fidelity view.
 
-## Hosting and license
+Source editing and local autosave can work offline after the app has loaded. PDF builds need Tectonic and the required packages in its local cache; collaborators need to reach the machine running Leaf. GitHub Pages can serve the static app files but cannot run Leaf’s Node server, TeX compiler, ZIP API, or collaboration WebSocket.
 
-GitHub Pages can host only the static app files; it cannot run Leaf's Node server, Tectonic compiler, ZIP API, or collaboration WebSocket. For full functionality, run Leaf on a machine with Node.js and Tectonic installed.
+## Project notes
 
-No license has been selected for Leaf's own source yet. The bundled PDF.js distribution and its component notices have separate licenses listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Choose a project license before inviting others to reuse or redistribute Leaf.
+`morluto/rea` is a reverse-engineering toolkit, not an Overleaf implementation. Leaf is an independent project; the `matze/mtheme` repository supplies a Beamer theme used by the optional starter.
 
-See [SECURITY.md](SECURITY.md) before enabling LAN access and [CONTRIBUTING.md](CONTRIBUTING.md) for local development and repository hygiene.
+The `.leaf-data/` directory, local compiler cache, and imported personal projects are intentionally excluded from Git. See [CONTRIBUTING.md](CONTRIBUTING.md) for development notes.
+
+## License
+
+No license has been selected for Leaf’s own source yet. The bundled PDF.js distribution and component notices have their own terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Choose a license for Leaf before inviting reuse or redistribution.

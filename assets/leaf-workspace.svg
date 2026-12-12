@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="790" viewBox="0 0 1360 790" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1360" y2="790" gradientUnits="userSpaceOnUse"><stop stop-color="#EAF2ED"/><stop offset="1" stop-color="#DDE9E1"/></linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FBF9"/><stop offset="1" stop-color="#EAF1EC"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF"/><stop offset="1" stop-color="#FBFCFA"/></linearGradient>
+    <filter id="shadow" x="48" y="43" width="1264" height="704" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#244332" flood-opacity=".17"/></filter>
+  </defs>
+  <rect width="1360" height="790" rx="24" fill="url(#bg)"/>
+  <circle cx="1208" cy="85" r="120" fill="#B7EBD0" fill-opacity=".38"/>
+  <circle cx="1208" cy="85" r="76" stroke="#79C99A" stroke-opacity=".35"/>
+  <circle cx="1208" cy="85" r="44" stroke="#79C99A" stroke-opacity=".26"/>
+  <g filter="url(#shadow)">
+    <rect x="62" y="58" width="1236" height="674" rx="18" fill="#FFF"/>
+    <path d="M80 58h1200a18 18 0 0 1 18 18v48H62V76a18 18 0 0 1 18-18Z" fill="url(#chrome)"/>
+    <path d="M63 124h1234" stroke="#E2EAE4"/>
+    <path d="M91 88c2-12 12-19 25-18-1 14-8 23-20 26 12 1 20 7 22 19-15-1-24-10-27-27Z" fill="#47B878"/>
+    <text x="128" y="96" fill="#1E3629" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="760" letter-spacing="-.7">leaf</text>
+    <text x="226" y="94" fill="#728078" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13">My projects</text>
+    <text x="305" y="94" fill="#A3AEA7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">/</text>
+    <text x="323" y="94" fill="#31453A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="650">Research notes</text>
+    <circle cx="457" cy="89" r="4" fill="#43B879"/><text x="469" y="94" fill="#76837A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">Saved locally</text>
+    <circle cx="1247" cy="89" r="17" fill="#E8EDE9"/><text x="1242" y="94" fill="#536258" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">A</text>
+    <rect x="62" y="124" width="1236" height="55" fill="#FCFDFC"/>
+    <text x="90" y="158" fill="#9AA59D" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">Source</text>
+    <rect x="151" y="124" width="62" height="55" fill="#FFF"/><text x="168" y="158" fill="#235B3C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Split</text><path d="M151 177h62" stroke="#3AA86E" stroke-width="3"/>
+    <text x="230" y="158" fill="#9AA59D" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">Preview</text>
+    <circle cx="306" cy="152" r="4" fill="#9AA69E"/><text x="317" y="157" fill="#88958C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Local</text>
+    <rect x="1005" y="136" width="101" height="32" rx="7" fill="#F7FAF8" stroke="#E0E7E2"/><text x="1020" y="156" fill="#4D5D52" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Collaborate</text>
+    <rect x="1116" y="136" width="71" height="32" rx="7" fill="#F7FAF8" stroke="#E0E7E2"/><text x="1132" y="156" fill="#4D5D52" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">History</text>
+    <rect x="1197" y="136" width="82" height="32" rx="7" fill="#278A58"/><text x="1212" y="156" fill="#FFF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">▶ Compile</text>
+    <rect x="62" y="179" width="218" height="553" fill="#F5F8F6"/>
+    <path d="M280 179v553" stroke="#E5EBE6"/>
+    <text x="84" y="210" fill="#7F8D84" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">PROJECT FILES</text>
+    <text x="245" y="211" fill="#728178" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">+</text>
+    <rect x="76" y="226" width="190" height="37" rx="7" fill="#E5F4EA"/>
+    <text x="94" y="250" fill="#286346" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">T  main.tex</text>
+    <text x="94" y="287" fill="#728076" font-family="ui-monospace,Consolas,monospace" font-size="12">B  references.bib</text>
+    <rect x="77" y="643" width="188" height="55" rx="9" fill="#EDF7F0"/>
+    <circle cx="95" cy="663" r="4" fill="#39AD6C"/><text x="108" y="667" fill="#456252" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="650">Offline ready</text><text x="90" y="684" fill="#89968E" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Your work stays on this device</text>
+    <rect x="280" y="179" width="494" height="553" fill="#FFF"/>
+    <rect x="280" y="179" width="494" height="48" fill="#FCFDFC"/>
+    <path d="M280 227h494" stroke="#E5EBE6"/>
+    <rect x="299" y="192" width="19" height="21" rx="4" fill="#EDF5EF"/><text x="305" y="207" fill="#47825D" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">T</text>
+    <text x="327" y="207" fill="#344A3B" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="650">main.tex</text>
+    <rect x="392" y="193" width="51" height="20" rx="10" fill="#F0F3F1"/><text x="403" y="207" fill="#76837A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9">LaTeX</text>
+    <text x="693" y="207" fill="#929F96" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">⌘ S to save</text>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="12">
+      <g fill="#B3BDB6" text-anchor="end"><text x="320" y="259">1</text><text x="320" y="283">2</text><text x="320" y="307">3</text><text x="320" y="331">4</text><text x="320" y="355">5</text><text x="320" y="379">6</text><text x="320" y="403">7</text><text x="320" y="427">8</text><text x="320" y="451">9</text><text x="320" y="475">10</text><text x="320" y="499">11</text><text x="320" y="523">12</text><text x="320" y="547">13</text><text x="320" y="571">14</text><text x="320" y="595">15</text><text x="320" y="619">16</text><text x="320" y="643">17</text></g>
+      <g fill="#496958"><text x="339" y="259">\documentclass{article}</text><text x="339" y="283">\title{A little room to think}</text><text x="339" y="307">\author{Alex Morgan}</text><text x="339" y="355">\begin{document}</text><text x="339" y="427">Good ideas need a place to grow.</text><text x="339" y="499">Everything you write is saved</text><text x="339" y="523">in this browser, on this device.</text><text x="339" y="619">\[ x = \frac{-b \pm \sqrt{D}}{2a} \]</text><text x="339" y="667">\end{document}</text></g>
+      <text x="339" y="331" fill="#9B5C80">\date{\today}</text><text x="339" y="379" fill="#9B5C80">\maketitle</text><text x="339" y="403" fill="#9B5C80">\begin{abstract}</text><text x="339" y="451" fill="#9B5C80">\end{abstract}</text><text x="339" y="475" fill="#9B5C80">\section{Getting started}</text><text x="339" y="571" fill="#9B5C80">\section{A simple equation}</text>
+    </g>
+    <rect x="774" y="179" width="524" height="553" fill="#EEF2EF"/>
+    <rect x="813" y="200" width="444" height="505" rx="4" fill="url(#paper)" stroke="#E0E6E1"/>
+    <text x="855" y="239" fill="#66776C" font-family="Georgia,serif" font-size="11">Leaf · Research notes</text>
+    <path d="M855 251h360" stroke="#CAD5CD"/>
+    <text x="900" y="300" fill="#273A2E" font-family="Georgia,serif" font-size="29" font-weight="700">A little room</text>
+    <text x="928" y="333" fill="#273A2E" font-family="Georgia,serif" font-size="29" font-weight="700">to think</text>
+    <text x="941" y="359" fill="#7A897E" font-family="Georgia,serif" font-size="13">Alex Morgan</text>
+    <text x="855" y="406" fill="#375543" font-family="Georgia,serif" font-size="16" font-weight="700">Abstract</text>
+    <g fill="#87938A">
+      <rect x="855" y="418" width="348" height="4" rx="2"/><rect x="855" y="431" width="333" height="4" rx="2"/><rect x="855" y="444" width="352" height="4" rx="2"/><rect x="855" y="457" width="287" height="4" rx="2"/>
+    </g>
+    <text x="855" y="503" fill="#375543" font-family="Georgia,serif" font-size="16" font-weight="700">Getting started</text>
+    <g fill="#87938A"><rect x="855" y="516" width="349" height="4" rx="2"/><rect x="855" y="529" width="353" height="4" rx="2"/><rect x="855" y="542" width="338" height="4" rx="2"/><rect x="855" y="555" width="310" height="4" rx="2"/><rect x="855" y="580" width="320" height="4" rx="2"/><rect x="855" y="593" width="352" height="4" rx="2"/></g>
+    <rect x="922" y="620" width="225" height="38" rx="6" fill="#F4F8F5" stroke="#E1E9E3"/>
+    <text x="950" y="645" fill="#405D4C" font-family="Georgia,serif" font-size="14">x = (−b ± √D) / 2a</text>
+    <rect x="62" y="732" width="1236" height="1" fill="#E5EBE6"/>
+    <text x="86" y="720" fill="#8A978E" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">LaTeX    Ln 17, Col 1     UTF-8</text>
+  </g>
+  <rect x="1070" y="608" width="230" height="95" rx="16" fill="#143B2D" stroke="#78DCA6" stroke-opacity=".45" transform="rotate(-5 1070 608)"/>
+  <circle cx="1101" cy="646" r="8" fill="#64DC9A"/><text x="1117" y="650" fill="#E8FFF0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">AUTO COMPILE</text>
+  <text x="1092" y="675" fill="#A9C7B5" font-family="ui-monospace,Consolas,monospace" font-size="10">edit → build → preview</text>
+</svg>

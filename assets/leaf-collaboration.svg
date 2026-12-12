@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="790" viewBox="0 0 1360 790" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1360" y2="790" gradientUnits="userSpaceOnUse"><stop stop-color="#101D1A"/><stop offset="1" stop-color="#183629"/></linearGradient>
+    <linearGradient id="editor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1D3029"/><stop offset="1" stop-color="#14251F"/></linearGradient>
+    <linearGradient id="chat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9F8E5"/><stop offset="1" stop-color="#BFECD1"/></linearGradient>
+    <filter id="shadow" x="44" y="36" width="1272" height="720" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="25" stdDeviation="22" flood-color="#000" flood-opacity=".33"/></filter>
+  </defs>
+  <rect width="1360" height="790" rx="24" fill="url(#bg)"/>
+  <circle cx="128" cy="104" r="160" fill="#5BD994" fill-opacity=".06"/>
+  <circle cx="1241" cy="681" r="194" fill="#7CDDA3" fill-opacity=".045"/>
+  <g filter="url(#shadow)">
+    <rect x="60" y="53" width="1240" height="684" rx="18" fill="#F8FBF9"/>
+    <path d="M78 53h1204a18 18 0 0 1 18 18v49H60V71a18 18 0 0 1 18-18Z" fill="#F1F6F2"/>
+    <path d="M61 120h1238" stroke="#DFE8E1"/>
+    <path d="M91 84c3-12 13-18 25-17-1 13-8 22-20 25 12 1 20 7 22 18-15-1-24-10-27-26Z" fill="#43B875"/>
+    <text x="128" y="92" fill="#1E3629" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="760">leaf</text>
+    <text x="224" y="90" fill="#829087" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">Research notes / Shared room</text>
+    <circle cx="1071" cy="85" r="16" fill="#E7C4A7" stroke="#FFF" stroke-width="3"/><text x="1067" y="90" fill="#553E2C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">A</text>
+    <circle cx="1097" cy="85" r="16" fill="#D8C6F4" stroke="#FFF" stroke-width="3"/><text x="1093" y="90" fill="#48376C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">M</text>
+    <circle cx="1123" cy="85" r="16" fill="#B6E4C8" stroke="#FFF" stroke-width="3"/><text x="1119" y="90" fill="#245A3A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">S</text>
+    <rect x="1161" y="69" width="119" height="33" rx="8" fill="#238856"/><text x="1182" y="90" fill="#FFF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">Copy invite link</text>
+    <rect x="60" y="120" width="886" height="617" fill="url(#editor)"/>
+    <path d="M946 120v617" stroke="#DCE6DE"/>
+    <rect x="60" y="120" width="886" height="50" fill="#1B2C25"/>
+    <text x="88" y="151" fill="#9AB0A2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Source</text>
+    <rect x="152" y="120" width="70" height="50" fill="#263E32"/><text x="171" y="151" fill="#92E8B2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">Split</text><path d="M153 168h67" stroke="#70DA9B" stroke-width="3"/>
+    <text x="244" y="151" fill="#9AB0A2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Preview</text>
+    <circle cx="362" cy="145" r="4" fill="#65DD96"/><text x="374" y="150" fill="#BFD1C5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">3 people in this room</text>
+    <text x="91" y="204" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">16</text><text x="130" y="204" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">\section{Results}</text>
+    <text x="91" y="234" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">17</text><text x="130" y="234" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">The fitted curve gives a clear</text>
+    <text x="91" y="264" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">18</text><rect x="122" y="244" width="11" height="27" rx="4" fill="#A779E7"/><rect x="139" y="243" width="297" height="27" rx="4" fill="#A779E7" fill-opacity=".2"/><text x="144" y="264" fill="#D7C7F1" font-family="ui-monospace,Consolas,monospace" font-size="13">relationship between the variables.</text>
+    <circle cx="444" cy="257" r="10" fill="#B68AF2"/><text x="441" y="261" fill="#FFF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8" font-weight="700">M</text>
+    <text x="91" y="294" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">19</text><text x="130" y="294" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">\begin{equation}</text>
+    <text x="91" y="324" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">20</text><text x="130" y="324" fill="#A6D9B8" font-family="ui-monospace,Consolas,monospace" font-size="13">y = mx + b</text>
+    <text x="91" y="354" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">21</text><text x="130" y="354" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">\end{equation}</text>
+    <text x="91" y="384" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">22</text><text x="130" y="384" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">We can now compare our observations</text>
+    <text x="91" y="414" fill="#9AAEA1" font-family="ui-monospace,Consolas,monospace" font-size="12">23</text><text x="130" y="414" fill="#D8E6DB" font-family="ui-monospace,Consolas,monospace" font-size="13">with the reference model.</text>
+    <rect x="481" y="436" width="403" height="246" rx="11" fill="#20382C" stroke="#79DEA5" stroke-opacity=".32"/>
+    <text x="505" y="468" fill="#8DE6AF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">COMMENT · LINE 18</text>
+    <circle cx="512" cy="504" r="13" fill="#DCC7F5"/><text x="508" y="508" fill="#5C4381" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9" font-weight="700">M</text>
+    <text x="535" y="503" fill="#E7F1EA" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Morgan</text>
+    <text x="535" y="524" fill="#B4C8BA" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Could we cite the fit method here?</text>
+    <circle cx="512" cy="564" r="13" fill="#F0D2B8"/><text x="508" y="568" fill="#674A31" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9" font-weight="700">A</text>
+    <text x="535" y="563" fill="#E7F1EA" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Alex</text>
+    <text x="535" y="584" fill="#B4C8BA" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11">Yes — I’ll add it to the bibliography.</text>
+    <rect x="503" y="621" width="353" height="39" rx="7" fill="#172A21" stroke="#446451"/><text x="520" y="646" fill="#82968A" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Reply to this comment…</text>
+    <rect x="946" y="120" width="354" height="617" fill="#F4F8F5"/>
+    <rect x="966" y="140" width="314" height="285" rx="12" fill="#FFF" stroke="#E1E9E3"/>
+    <text x="987" y="171" fill="#425849" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Room chat</text>
+    <path d="M987 185h272" stroke="#E6ECE7"/>
+    <circle cx="1005" cy="213" r="12" fill="#F0D2B8"/><text x="1001" y="217" fill="#674A31" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8" font-weight="700">A</text>
+    <text x="1024" y="212" fill="#526257" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">Alex</text><text x="1024" y="229" fill="#68776D" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">I’ve updated the figure text.</text>
+    <rect x="1049" y="244" width="208" height="55" rx="10" fill="url(#chat)"/><text x="1063" y="266" fill="#315943" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Looks good. I’m checking the</text><text x="1063" y="283" fill="#315943" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">reference details now.</text>
+    <circle cx="1005" cy="320" r="12" fill="#DCC7F5"/><text x="1001" y="324" fill="#5C4381" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8" font-weight="700">M</text>
+    <text x="1024" y="319" fill="#526257" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700">Morgan</text><text x="1024" y="336" fill="#68776D" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">I’ll take a look at the table.</text>
+    <circle cx="1006" cy="374" r="3" fill="#70C894"/><circle cx="1017" cy="374" r="3" fill="#70C894"/><circle cx="1028" cy="374" r="3" fill="#70C894"/><text x="1041" y="378" fill="#8B978F" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9">Sam is typing</text>
+    <rect x="986" y="391" width="274" height="22" rx="6" fill="#F6F9F7" stroke="#E5ECE6"/><text x="1000" y="406" fill="#99A49C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9">Message the room…</text>
+    <rect x="966" y="443" width="314" height="263" rx="12" fill="#FFF" stroke="#E1E9E3"/>
+    <text x="987" y="474" fill="#425849" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">A little room to think</text>
+    <text x="987" y="494" fill="#95A097" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10">Compiled PDF · page 1</text>
+    <rect x="1012" y="513" width="223" height="171" rx="4" fill="#FCFDFC" stroke="#E6ECE7"/>
+    <text x="1054" y="550" fill="#354E3D" font-family="Georgia,serif" font-size="13" font-weight="700">A little room</text><text x="1067" y="567" fill="#354E3D" font-family="Georgia,serif" font-size="13" font-weight="700">to think</text>
+    <g fill="#A0AAA2"><rect x="1034" y="593" width="180" height="3" rx="1.5"/><rect x="1034" y="604" width="173" height="3" rx="1.5"/><rect x="1034" y="615" width="180" height="3" rx="1.5"/><rect x="1034" y="626" width="142" height="3" rx="1.5"/></g>
+    <text x="1025" y="663" fill="#467A59" font-family="Georgia,serif" font-size="11">x = mx + b</text>
+  </g>
+  <text x="80" y="768" fill="#AAC8B4" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="1.4">COMMENTS ON SOURCE  ·  ROOM CHAT  ·  PRESENCE  ·  SHARED PROJECT STATE</text>
+</svg>
