@@ -7,8 +7,9 @@ const { spawn } = require('node:child_process');
 const zlib = require('node:zlib');
 
 const ROOT = __dirname;
-const DATA = path.join(ROOT, '.leaf-data', 'rooms');
-const TEX_CACHE = process.env.TECTONIC_CACHE_DIR || path.join(ROOT, '.leaf-data', 'tectonic-cache');
+const DATA_ROOT = path.resolve(process.env.LEAF_DATA_DIR || path.join(ROOT, '.leaf-data'));
+const DATA = path.join(DATA_ROOT, 'rooms');
+const TEX_CACHE = process.env.TECTONIC_CACHE_DIR || path.join(DATA_ROOT, 'tectonic-cache');
 const PORT = Number(process.env.PORT || 4173);
 const HOST = process.env.HOST || '127.0.0.1';
 const TECTONIC = process.env.TECTONIC_BIN || 'tectonic';

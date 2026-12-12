@@ -34,9 +34,20 @@ The vector previews below show the split editor and shared-room workflow. They�
   </tr>
 </table>
 
-## Get started
+## Download Leaf
 
-You’ll need [Node.js 22 or newer](https://nodejs.org/en/about/previous-releases) and [Tectonic](https://tectonic-typesetting.github.io/) for PDF compilation. Leaf has no npm package dependencies.
+Open [GitHub Releases](https://github.com/asifverse4/leaf-offline-latex/releases/latest) and download the ZIP for your computer. Portable builds include the Leaf app, Node.js, and Tectonic, so there is no separate Node install, `npm install`, TeX Live, or MacTeX setup.
+
+- **Windows x64:** extract the ZIP and double-click `launch-windows.cmd`.
+- **macOS or Linux:** extract the ZIP, open a terminal in the extracted folder, and run `./launch-unix.sh`.
+
+Leaf opens in your browser and keeps projects, shared rooms, and compiler files in your user data folder, outside the application folder. This protects your work when you replace the app with a newer release.
+
+The first PDF build may need an internet connection to fetch the TeX packages used by that project. Tectonic stores those packages in the local cache, so later builds can work offline. The release includes the compiler itself, not a full TeX Live package mirror; arbitrary LaTeX projects can require different packages.
+
+### Run from source
+
+For development, install [Node.js 22 or newer](https://nodejs.org/en/about/previous-releases) and [Tectonic](https://tectonic-typesetting.github.io/). Leaf has no npm package dependencies.
 
 ```sh
 npm start
@@ -96,7 +107,8 @@ Open Leaf on the host using its LAN IP and share the room link. Allow the chosen
 - Offline-ready installable app shell; source editing continues locally after the app is loaded.
 - Local PDF viewer with bundled PDF.js, worker, character maps, fonts, and image decoders.
 - Article and Metropolis Beamer starters, project history, file rename, spellcheck toggle, and edit suggestions.
-- GitHub Actions syntax checks on pushes and pull requests.
+- GitHub Actions syntax checks on pushes and pull requests, plus portable release bundles for Windows x64, macOS Intel and Apple silicon, and Linux x64 and ARM64.
+- Release builds verify the Node.js archive against the official SHA-256 manifest and verify Tectonic against the digest published by GitHub for its pinned release asset. Each Leaf ZIP has a downloadable SHA-256 file.
 
 The Metropolis starter uses `\usetheme{metropolis}` from [matze/mtheme](https://github.com/matze/mtheme). Its first build needs the `beamer` and `metropolis` packages in Tectonic’s cache or access to the TeX bundle.
 
@@ -110,7 +122,7 @@ Source editing and local autosave can work offline after the app has loaded. PDF
 
 `morluto/rea` is a reverse-engineering toolkit, not an Overleaf implementation. Leaf is an independent project; the `matze/mtheme` repository supplies a Beamer theme used by the optional starter.
 
-The `.leaf-data/` directory, local compiler cache, and imported personal projects are intentionally excluded from Git. See [CONTRIBUTING.md](CONTRIBUTING.md) for development notes.
+The `.leaf-data/` directory, local compiler cache, and imported personal projects are intentionally excluded from Git. The release builder copies only an explicit list of app files and vendor assets, so local rooms, imported projects, and compiler caches are not part of release ZIPs. See [CONTRIBUTING.md](CONTRIBUTING.md) for development notes.
 
 ## License
 
