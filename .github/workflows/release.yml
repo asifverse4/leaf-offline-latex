@@ -47,7 +47,7 @@ jobs:
     env:
       NODE_ARCHIVE: ${{ matrix.node_archive }}
       TECTONIC_ASSET: ${{ matrix.tectonic_asset }}
-      RUNTIME_DOWNLOAD_DIR: ${{ runner.temp }}/leaf-runtime
+      RUNTIME_DOWNLOAD_DIR: ${{ github.workspace }}/.leaf-runtime
       NODE_RUNTIME_VERSION: 22.24.0
       TECTONIC_RUNTIME_VERSION: 0.17.0
       PLATFORM: ${{ matrix.platform }}
