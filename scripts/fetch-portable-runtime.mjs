@@ -88,6 +88,7 @@ const releaseApi = 'https://api.github.com/repos/tectonic-typesetting/tectonic/r
 const release = JSON.parse(await fetchText(releaseApi, {
   accept: 'application/vnd.github+json',
   'x-github-api-version': '2022-11-28',
+  ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
 }));
 const asset = release.assets?.find(entry => entry.name === tectonicAsset && entry.state === 'uploaded');
 const digest = asset?.digest?.match(/^sha256:([a-f0-9]{64})$/i)?.[1]?.toLowerCase();
