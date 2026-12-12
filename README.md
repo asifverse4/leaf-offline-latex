@@ -36,7 +36,7 @@ The vector previews below show the split editor and shared-room workflow. Theyâ€
 
 ## Download Leaf
 
-Open [GitHub Releases](https://github.com/asifverse4/leaf-offline-latex/releases/latest) and download the ZIP for your computer. Portable builds include the Leaf app, Node.js, and Tectonic, so there is no separate Node install, `npm install`, TeX Live, or MacTeX setup.
+When a versioned release is published, download its ZIP for your computer from [GitHub Releases](https://github.com/asifverse4/leaf-offline-latex/releases). Portable builds include the Leaf app, Node.js, and Tectonic, so there is no separate Node install, `npm install`, TeX Live, or MacTeX setup.
 
 - **Windows x64:** extract the ZIP and double-click `launch-windows.cmd`.
 - **macOS or Linux:** extract the ZIP, open a terminal in the extracted folder, and run `./launch-unix.sh`.
