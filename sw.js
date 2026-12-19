@@ -1,4 +1,4 @@
-const CACHE='leaf-offline-v11';
+const CACHE='leaf-offline-v12';
 const CORE=['./','./index.html','./styles.css','./app.js','./pdf-viewer.js','./manifest.webmanifest','./vendor/pdfjs/assets.json'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const oldCaches=await caches.keys();

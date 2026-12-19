@@ -28,6 +28,7 @@ npm-debug.log*
 coverage/
 dist/
 dist-desktop/
+dist-pages/
 desktop-runtime/
 .leaf-runtime/
 

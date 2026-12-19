@@ -48,6 +48,10 @@ The Windows executable is not Authenticode-signed unless the release is configur
 
 The first PDF build may need an internet connection to fetch the TeX packages used by that project. Tectonic stores those packages in the local cache, so later builds can work offline. The release includes the compiler itself, not a full TeX Live package mirror; arbitrary LaTeX projects can require different packages.
 
+## Use Leaf in your browser
+
+The hosted editor is available at <https://asifverse4.github.io/leaf-offline-latex/>. It saves projects in the current browser and supports source editing, draft preview, and JSON backups without installing or downloading Leaf. GitHub Pages is static hosting, so PDF compilation, ZIP archives, and live collaboration are available only in the Windows app or when running Leaf's local server.
+
 ### Run from source
 
 For development, install [Node.js 22 or newer](https://nodejs.org/en/about/previous-releases) and [Tectonic](https://tectonic-typesetting.github.io/). Leaf has no npm package dependencies.
