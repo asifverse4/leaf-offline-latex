@@ -39,10 +39,12 @@ The vector previews below show the split editor and shared-room workflow. Theyâ€
 
 When a versioned release is published, download its ZIP for your computer from [GitHub Releases](https://github.com/asifverse4/leaf-offline-latex/releases). Portable builds include the Leaf app, Node.js, and Tectonic, so there is no separate Node install, `npm install`, TeX Live, or MacTeX setup.
 
-- **Windows x64:** extract the ZIP and double-click `launch-windows.cmd`.
+- **Windows x64:** download `Leaf-v0.1.2-windows-x64.exe` and double-click it. The standalone desktop app opens in its own window; it does not require a separate Node.js or browser installation. The existing portable ZIP is also available.
 - **macOS or Linux:** extract the ZIP, open a terminal in the extracted folder, and run `./launch-unix.sh`.
 
-Leaf opens in your browser and keeps projects, shared rooms, and compiler files in your user data folder, outside the application folder. This protects your work when you replace the app with a newer release.
+The Windows desktop app keeps projects, shared rooms, browser storage, and compiler files in `%LOCALAPPDATA%\\Leaf`, outside the application, so updating the executable does not erase your work. It uses a persistent local address so its browser storage survives restarts. To move projects from the browser-based portable version, export a JSON backup there and import it into the desktop app. The portable ZIP launcher continues to open Leaf in your browser.
+
+The Windows executable is not Authenticode-signed unless the release is configured with a publisher certificate. Smart App Control may still block unsigned software; packaging as an `.exe` does not bypass that Windows protection. To enable signing, configure the GitHub Actions secrets `WINDOWS_CERTIFICATE_BASE64` (a trusted publisher PFX certificate encoded as base64) and `WINDOWS_CERTIFICATE_PASSWORD`. Do not disable Smart App Control to run an unverified download.
 
 The first PDF build may need an internet connection to fetch the TeX packages used by that project. Tectonic stores those packages in the local cache, so later builds can work offline. The release includes the compiler itself, not a full TeX Live package mirror; arbitrary LaTeX projects can require different packages.
 
@@ -108,7 +110,7 @@ Open Leaf on the host using its LAN IP and share the room link. Allow the chosen
 - Offline-ready installable app shell; source editing continues locally after the app is loaded.
 - Local PDF viewer with bundled PDF.js, worker, character maps, fonts, and image decoders.
 - Article and Metropolis Beamer starters, project history, file rename, spellcheck toggle, and edit suggestions.
-- GitHub Actions syntax checks on pushes and pull requests, plus portable release bundles for Windows x64, macOS Intel and Apple silicon, and Linux x64 and ARM64.
+- GitHub Actions syntax checks on pushes and pull requests, portable release bundles for Windows x64, macOS Intel and Apple silicon, and Linux x64 and ARM64, plus a standalone Windows desktop `.exe`.
 - Release builds verify the Node.js archive against the official SHA-256 manifest and verify Tectonic against the digest published by GitHub for its pinned release asset. Each Leaf ZIP has a downloadable SHA-256 file.
 
 The Metropolis starter uses `\usetheme{metropolis}` from [matze/mtheme](https://github.com/matze/mtheme). Its first build needs the `beamer` and `metropolis` packages in Tectonicâ€™s cache or access to the TeX bundle.

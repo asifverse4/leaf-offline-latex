@@ -27,6 +27,9 @@ npm-debug.log*
 # Local build and coverage output
 coverage/
 dist/
+dist-desktop/
+desktop-runtime/
+.leaf-runtime/
 
 # Operating system and editor files
 .DS_Store

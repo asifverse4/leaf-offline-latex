@@ -1,0 +1,99 @@
+name: Windows desktop release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing published release tag to attach the Windows desktop executable to
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Build Windows desktop executable
+    runs-on: windows-2025
+    permissions:
+      contents: write
+    env:
+      NODE_ARCHIVE: node-v22.24.0-win-x64.zip
+      TECTONIC_ASSET: tectonic-0.17.0-x86_64-pc-windows-msvc.zip
+      RUNTIME_DOWNLOAD_DIR: ${{ github.workspace }}/.leaf-runtime
+      NODE_RUNTIME_VERSION: 22.24.0
+      TECTONIC_RUNTIME_VERSION: 0.17.0
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+      WINDOWS_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_CERTIFICATE_BASE64 }}
+      WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+
+    steps:
+      - name: Check out Leaf
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22.24.0
+          cache: npm
+
+      - name: Validate release tag
+        shell: pwsh
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+([.-][A-Za-z0-9.-]+)?$') { throw 'Release tag must be a version tag such as v0.1.0.' }
+          $version = (Get-Content -LiteralPath 'package.json' -Raw | ConvertFrom-Json).version
+          if ($env:RELEASE_TAG -ne "v$version") { throw "Release tag $env:RELEASE_TAG does not match package version $version." }
+
+      - name: Download and verify pinned runtimes
+        run: node scripts/fetch-portable-runtime.mjs
+
+      - name: Stage bundled Node.js and Tectonic
+        shell: pwsh
+        run: |
+          $downloads = $env:RUNTIME_DOWNLOAD_DIR
+          $nodeExpand = Join-Path $env:RUNNER_TEMP 'leaf-node'
+          $tectonicExpand = Join-Path $env:RUNNER_TEMP 'leaf-tectonic'
+          Expand-Archive (Join-Path $downloads $env:NODE_ARCHIVE) $nodeExpand -Force
+          Expand-Archive (Join-Path $downloads $env:TECTONIC_ASSET) $tectonicExpand -Force
+          $nodeDist = Get-ChildItem -LiteralPath $nodeExpand -Directory | Select-Object -First 1 -ExpandProperty FullName
+          $tectonicBinary = Get-ChildItem -LiteralPath $tectonicExpand -Filter 'tectonic.exe' -File -Recurse | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $nodeDist -or -not $tectonicBinary) { throw 'The downloaded runtime archives did not contain the expected executables.' }
+          $nodeTarget = Join-Path $env:GITHUB_WORKSPACE 'desktop-runtime\node'
+          $tectonicTarget = Join-Path $env:GITHUB_WORKSPACE 'desktop-runtime\tectonic'
+          New-Item -ItemType Directory -Path $nodeTarget -Force | Out-Null
+          New-Item -ItemType Directory -Path $tectonicTarget -Force | Out-Null
+          Copy-Item -Path (Join-Path $nodeDist '*') -Destination $nodeTarget -Recurse -Force
+          Copy-Item -LiteralPath $tectonicBinary -Destination (Join-Path $tectonicTarget 'tectonic.exe')
+          Copy-Item -LiteralPath (Join-Path $downloads 'TECTONIC-LICENSE.txt') -Destination (Join-Path $tectonicTarget 'LICENSE')
+
+      - name: Install desktop packaging dependencies
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: npm run check
+
+      - name: Configure optional Authenticode signing
+        shell: pwsh
+        run: |
+          if ($env:WINDOWS_CERTIFICATE_BASE64) {
+            "CSC_LINK=base64://$env:WINDOWS_CERTIFICATE_BASE64" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+            "CSC_KEY_PASSWORD=$env:WINDOWS_CERTIFICATE_PASSWORD" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          } else {
+            Write-Host 'No publisher certificate configured; the executable will be unsigned.'
+          }
+
+      - name: Build standalone Windows executable
+        run: npm run dist:windows
+
+      - name: Create SHA-256 checksum and upload executable
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -LiteralPath 'dist-desktop' -Filter '*.exe' -File | Select-Object -First 1
+          if (-not $exe) { throw 'The Windows desktop executable was not created.' }
+          $hash = (Get-FileHash -LiteralPath $exe.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          $checksum = "$($exe.FullName).sha256"
+          "$hash  $($exe.Name)" | Set-Content -LiteralPath $checksum -Encoding ascii
+          gh release upload $env:RELEASE_TAG $exe.FullName $checksum --repo $env:GITHUB_REPOSITORY --clobber

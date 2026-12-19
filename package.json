@@ -1,11 +1,79 @@
 {
   "name": "leaf-offline-latex",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A local-first LaTeX editor with offline project storage and Tectonic compilation.",
   "type": "commonjs",
+  "main": "desktop/main.cjs",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check app.js && node --check pdf-viewer.js && node --check sw.js"
+    "check": "node --check server.js && node --check app.js && node --check pdf-viewer.js && node --check sw.js && node --check desktop/main.cjs",
+    "dist:windows": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "@electron/asar": "4.3.4",
+    "@electron/asar@4.3.4": {
+      "glob": "14.0.6"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.19"
+    },
+    "app-builder-lib": {
+      "minimatch": "11.0.19"
+    },
+    "semver": "7.8.6",
+    "tar": "8.1.10"
+  },
+  "build": {
+    "appId": "com.asifverse4.leaf",
+    "productName": "Leaf",
+    "asar": false,
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "app.js",
+      "desktop/main.cjs",
+      "index.html",
+      "manifest.webmanifest",
+      "pdf-viewer.js",
+      "server.js",
+      "styles.css",
+      "sw.js",
+      "assets/**",
+      "vendor/**",
+      "package.json",
+      "LICENSE",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop-runtime/node",
+        "to": "runtime/node"
+      },
+      {
+        "from": "desktop-runtime/tectonic",
+        "to": "runtime/tectonic"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Leaf-${version}-windows-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "Leaf-${version}-windows-x64.${ext}"
+    }
   },
   "engines": {
     "node": ">=22"
